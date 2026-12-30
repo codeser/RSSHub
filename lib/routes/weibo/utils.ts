@@ -430,8 +430,8 @@ const weiboUtils = {
             title += ' ';
             title += Array.from({ length: livePhotoCount + 1 }).join('[Live Photo]');
         }
-        if (status.page_info && status.page_info === 'video') {
-            title += ' [视频]';
+        if ((status.page_info?.type === 'video' || status.page_info === 'video') && !title.endsWith('[视频]')) {
+            title += title && !title.endsWith(' ') ? ' [视频]' : '[视频]';
         }
 
         uid ||= status.user?.id;
